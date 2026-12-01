@@ -33,7 +33,7 @@
 %bcond_with	podofo		# PDF support via podofo instead of poppler
 %bcond_without	poppler		# PDF support via poppler
 %bcond_without	xerces		# Xerces support
-%bcond_with	java		# Java and MDB support
+%bcond_without	java		# Java and MDB support
 %bcond_with	python		# Python support
 
 %if %{with podofo}
@@ -338,69 +338,33 @@ rm -rf $RPM_BUILD_ROOT
 %defattr(644,root,root,755)
 %doc NEWS.md PROVENANCE.TXT
 %attr(755,root,root) %{_bindir}/gdal
-%attr(755,root,root) %{_bindir}/gdal2tiles
-%attr(755,root,root) %{_bindir}/gdal2tiles.py
-%attr(755,root,root) %{_bindir}/gdal2xyz
-%attr(755,root,root) %{_bindir}/gdal2xyz.py
-%attr(755,root,root) %{_bindir}/gdaladdo
-%attr(755,root,root) %{_bindir}/gdalattachpct
-%attr(755,root,root) %{_bindir}/gdalattachpct.py
-%attr(755,root,root) %{_bindir}/gdalbuildvrt
-%attr(755,root,root) %{_bindir}/gdal_calc
-%attr(755,root,root) %{_bindir}/gdal_calc.py
-%attr(755,root,root) %{_bindir}/gdalcompare
-%attr(755,root,root) %{_bindir}/gdalcompare.py
 %attr(755,root,root) %{_bindir}/gdal_contour
 %attr(755,root,root) %{_bindir}/gdal_create
-%attr(755,root,root) %{_bindir}/gdaldem
-%attr(755,root,root) %{_bindir}/gdal_edit
-%attr(755,root,root) %{_bindir}/gdal_edit.py
-%attr(755,root,root) %{_bindir}/gdalenhance
-%attr(755,root,root) %{_bindir}/gdal_fillnodata
-%attr(755,root,root) %{_bindir}/gdal_fillnodata.py
 %attr(755,root,root) %{_bindir}/gdal_footprint
 %attr(755,root,root) %{_bindir}/gdal_grid
+%attr(755,root,root) %{_bindir}/gdal_rasterize
+%attr(755,root,root) %{_bindir}/gdal_translate
+%attr(755,root,root) %{_bindir}/gdal_viewshed
+%attr(755,root,root) %{_bindir}/gdaladdo
+%attr(755,root,root) %{_bindir}/gdalbuildvrt
+%attr(755,root,root) %{_bindir}/gdaldem
+%attr(755,root,root) %{_bindir}/gdalenhance
 %attr(755,root,root) %{_bindir}/gdalinfo
 %attr(755,root,root) %{_bindir}/gdallocationinfo
 %attr(755,root,root) %{_bindir}/gdalmanage
 %attr(755,root,root) %{_bindir}/gdalmdiminfo
 %attr(755,root,root) %{_bindir}/gdalmdimtranslate
-%attr(755,root,root) %{_bindir}/gdal_merge
-%attr(755,root,root) %{_bindir}/gdal_merge.py
-%attr(755,root,root) %{_bindir}/gdalmove
-%attr(755,root,root) %{_bindir}/gdalmove.py
-%attr(755,root,root) %{_bindir}/gdal_pansharpen
-%attr(755,root,root) %{_bindir}/gdal_pansharpen.py
-%attr(755,root,root) %{_bindir}/gdal_polygonize
-%attr(755,root,root) %{_bindir}/gdal_polygonize.py
-%attr(755,root,root) %{_bindir}/gdal_proximity
-%attr(755,root,root) %{_bindir}/gdal_proximity.py
-%attr(755,root,root) %{_bindir}/gdal_rasterize
-%attr(755,root,root) %{_bindir}/gdal_retile
-%attr(755,root,root) %{_bindir}/gdal_retile.py
-%attr(755,root,root) %{_bindir}/gdal_sieve
-%attr(755,root,root) %{_bindir}/gdal_sieve.py
 %attr(755,root,root) %{_bindir}/gdalsrsinfo
 %attr(755,root,root) %{_bindir}/gdaltindex
 %attr(755,root,root) %{_bindir}/gdaltransform
-%attr(755,root,root) %{_bindir}/gdal_translate
-%attr(755,root,root) %{_bindir}/gdal_viewshed
 %attr(755,root,root) %{_bindir}/gdalwarp
 %attr(755,root,root) %{_bindir}/gnmanalyse
 %attr(755,root,root) %{_bindir}/gnmmanage
 %attr(755,root,root) %{_bindir}/nearblack
 %attr(755,root,root) %{_bindir}/ogr2ogr
 %attr(755,root,root) %{_bindir}/ogrinfo
-%attr(755,root,root) %{_bindir}/ogr_layer_algebra
-%attr(755,root,root) %{_bindir}/ogr_layer_algebra.py
 %attr(755,root,root) %{_bindir}/ogrlineref
-%attr(755,root,root) %{_bindir}/ogrmerge
-%attr(755,root,root) %{_bindir}/ogrmerge.py
 %attr(755,root,root) %{_bindir}/ogrtindex
-%attr(755,root,root) %{_bindir}/pct2rgb
-%attr(755,root,root) %{_bindir}/pct2rgb.py
-%attr(755,root,root) %{_bindir}/rgb2pct
-%attr(755,root,root) %{_bindir}/rgb2pct.py
 %attr(755,root,root) %{_bindir}/sozip
 %attr(755,root,root) %{_libdir}/libgdal.so.*.*.*
 %attr(755,root,root) %ghost %{_libdir}/libgdal.so.37
@@ -470,6 +434,42 @@ rm -rf $RPM_BUILD_ROOT
 %if %{with python}
 %files -n python3-gdal
 %defattr(644,root,root,755)
+%attr(755,root,root) %{_bindir}/gdal2tiles
+%attr(755,root,root) %{_bindir}/gdal2tiles.py
+%attr(755,root,root) %{_bindir}/gdal2xyz
+%attr(755,root,root) %{_bindir}/gdal2xyz.py
+%attr(755,root,root) %{_bindir}/gdalattachpct
+%attr(755,root,root) %{_bindir}/gdalattachpct.py
+%attr(755,root,root) %{_bindir}/gdal_calc
+%attr(755,root,root) %{_bindir}/gdal_calc.py
+%attr(755,root,root) %{_bindir}/gdalcompare
+%attr(755,root,root) %{_bindir}/gdalcompare.py
+%attr(755,root,root) %{_bindir}/gdal_edit
+%attr(755,root,root) %{_bindir}/gdal_edit.py
+%attr(755,root,root) %{_bindir}/gdal_fillnodata
+%attr(755,root,root) %{_bindir}/gdal_fillnodata.py
+%attr(755,root,root) %{_bindir}/gdal_merge
+%attr(755,root,root) %{_bindir}/gdal_merge.py
+%attr(755,root,root) %{_bindir}/gdalmove
+%attr(755,root,root) %{_bindir}/gdalmove.py
+%attr(755,root,root) %{_bindir}/gdal_pansharpen
+%attr(755,root,root) %{_bindir}/gdal_pansharpen.py
+%attr(755,root,root) %{_bindir}/gdal_polygonize
+%attr(755,root,root) %{_bindir}/gdal_polygonize.py
+%attr(755,root,root) %{_bindir}/gdal_proximity
+%attr(755,root,root) %{_bindir}/gdal_proximity.py
+%attr(755,root,root) %{_bindir}/gdal_retile
+%attr(755,root,root) %{_bindir}/gdal_retile.py
+%attr(755,root,root) %{_bindir}/gdal_sieve
+%attr(755,root,root) %{_bindir}/gdal_sieve.py
+%attr(755,root,root) %{_bindir}/ogr_layer_algebra
+%attr(755,root,root) %{_bindir}/ogr_layer_algebra.py
+%attr(755,root,root) %{_bindir}/ogrmerge
+%attr(755,root,root) %{_bindir}/ogrmerge.py
+%attr(755,root,root) %{_bindir}/pct2rgb
+%attr(755,root,root) %{_bindir}/pct2rgb.py
+%attr(755,root,root) %{_bindir}/rgb2pct
+%attr(755,root,root) %{_bindir}/rgb2pct.py
 %{py3_sitedir}/GDAL-*.egg-info
 %dir %{py3_sitedir}/osgeo
 %{py3_sitedir}/osgeo/__pycache__
